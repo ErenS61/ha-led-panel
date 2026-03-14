@@ -1,0 +1,114 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configurer LED Panel",
+        "description": "Entrez l'adresse MAC de votre panneau LED iPixel Color. {discovered}",
+        "data": {
+          "mac_address": "Adresse MAC (ex: AA:BB:CC:DD:EE:FF)",
+          "device_name": "Nom de l'appareil"
+        }
+      },
+      "confirm": {
+        "title": "Confirmer LED Panel",
+        "description": "Un panneau LED a été détecté : {mac}",
+        "data": {
+          "device_name": "Nom de l'appareil"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Cet appareil est déjà configuré."
+    }
+  },
+  "entity": {
+    "switch": {
+      "power": {
+        "name": "Alimentation"
+      }
+    },
+    "number": {
+      "brightness": { "name": "Luminosité" },
+      "text_speed": { "name": "Vitesse texte" },
+      "anim_fps":   { "name": "FPS animation" }
+    },
+    "select": {
+      "mode": {
+        "name": "Mode",
+        "state": {
+          "text":      "Texte",
+          "clock":     "Horloge",
+          "analog":    "Analogique",
+          "analog2":   "Analogique carré",
+          "weather":   "Météo",
+          "animation": "Animation"
+        }
+      },
+      "animation": {
+        "name": "Animation",
+        "state": {
+          "fire":    "Feu",
+          "matrix":  "Matrix",
+          "snow":    "Neige",
+          "aurora":  "Aurore boréale",
+          "waves":   "Vagues",
+          "rainbow": "Arc-en-ciel",
+          "plasma":  "Plasma"
+        }
+      },
+      "clock_style":  { "name": "Style horloge" },
+      "font":         { "name": "Police" },
+      "text_anim":    { "name": "Animation texte" }
+    },
+    "text": {
+      "text": { "name": "Texte affiché" }
+    },
+    "button": {
+      "clear":          { "name": "Effacer" },
+      "send_text":      { "name": "Envoyer texte" },
+      "start_anim":     { "name": "Lancer animation" },
+      "stop_anim":      { "name": "Stopper animation" },
+      "show_weather":   { "name": "Afficher météo" },
+      "analog_clock":   { "name": "Horloge analogique" },
+      "analog_clock2":  { "name": "Horloge analogique carrée" }
+    }
+  },
+  "services": {
+    "send_text": {
+      "name": "Envoyer texte",
+      "description": "Affiche un texte défilant sur le panneau.",
+      "fields": {
+        "text":      { "name": "Texte",           "description": "Le texte à afficher." },
+        "color":     { "name": "Couleur",          "description": "Couleur hexadécimale (ex: ff0000)." },
+        "speed":     { "name": "Vitesse",          "description": "Vitesse de défilement (1-255)." },
+        "animation": { "name": "Animation",        "description": "Type d'animation (0-10)." }
+      }
+    },
+    "clear": {
+      "name": "Effacer",
+      "description": "Efface l'affichage du panneau."
+    },
+    "show_weather": {
+      "name": "Afficher météo",
+      "description": "Affiche les prévisions météo pixel-art.",
+      "fields": {
+        "lat":      { "name": "Latitude",          "description": "Latitude GPS." },
+        "lon":      { "name": "Longitude",         "description": "Longitude GPS." },
+        "days":     { "name": "Jours",             "description": "Nombre de jours (1-7)." },
+        "duration": { "name": "Durée par jour",    "description": "Secondes par jour affiché." }
+      }
+    },
+    "start_animation": {
+      "name": "Lancer animation",
+      "description": "Lance une animation en temps réel.",
+      "fields": {
+        "animation": { "name": "Animation", "description": "fire, matrix, snow, aurora, waves, rainbow, plasma" },
+        "fps":       { "name": "FPS",        "description": "Images par seconde (1-24)." }
+      }
+    },
+    "stop_animation": {
+      "name": "Stopper animation",
+      "description": "Arrête l'animation en cours et efface le panneau."
+    }
+  }
+}

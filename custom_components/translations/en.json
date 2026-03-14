@@ -1,0 +1,81 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configure LED Panel",
+        "description": "Enter the MAC address of your iPixel Color LED panel. {discovered}",
+        "data": {
+          "mac_address": "MAC Address (e.g. AA:BB:CC:DD:EE:FF)",
+          "device_name": "Device name"
+        }
+      },
+      "confirm": {
+        "title": "Confirm LED Panel",
+        "description": "A LED panel was detected at: {mac}",
+        "data": {
+          "device_name": "Device name"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This device is already configured."
+    }
+  },
+  "entity": {
+    "switch": {
+      "power": { "name": "Power" }
+    },
+    "number": {
+      "brightness": { "name": "Brightness" },
+      "text_speed": { "name": "Text speed" },
+      "anim_fps":   { "name": "Animation FPS" }
+    },
+    "select": {
+      "mode": {
+        "name": "Mode",
+        "state": {
+          "text":      "Text",
+          "clock":     "Clock",
+          "analog":    "Analog clock",
+          "analog2":   "Square analog clock",
+          "weather":   "Weather",
+          "animation": "Animation"
+        }
+      },
+      "animation": {
+        "name": "Animation",
+        "state": {
+          "fire":    "Fire",
+          "matrix":  "Matrix",
+          "snow":    "Snow",
+          "aurora":  "Aurora borealis",
+          "waves":   "Waves",
+          "rainbow": "Rainbow",
+          "plasma":  "Plasma"
+        }
+      },
+      "clock_style": { "name": "Clock style" },
+      "font":        { "name": "Font" },
+      "text_anim":   { "name": "Text animation" }
+    },
+    "text": {
+      "text": { "name": "Display text" }
+    },
+    "button": {
+      "clear":         { "name": "Clear" },
+      "send_text":     { "name": "Send text" },
+      "start_anim":    { "name": "Start animation" },
+      "stop_anim":     { "name": "Stop animation" },
+      "show_weather":  { "name": "Show weather" },
+      "analog_clock":  { "name": "Analog clock" },
+      "analog_clock2": { "name": "Square analog clock" }
+    }
+  },
+  "services": {
+    "send_text":       { "name": "Send Text",       "description": "Display scrolling text on the panel." },
+    "clear":           { "name": "Clear",           "description": "Clear the panel display." },
+    "show_weather":    { "name": "Show Weather",    "description": "Display pixel-art weather forecast." },
+    "start_animation": { "name": "Start Animation", "description": "Start a real-time animation." },
+    "stop_animation":  { "name": "Stop Animation",  "description": "Stop the running animation." }
+  }
+}

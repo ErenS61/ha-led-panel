@@ -1,0 +1,116 @@
+send_text:
+  name: Send Text
+  description: Display scrolling text on the LED panel.
+  fields:
+    text:
+      name: Text
+      description: The text to display.
+      required: false
+      example: "Hello World!"
+      selector:
+        text:
+    color:
+      name: Color
+      description: Hex color without # (e.g. ff0000 for red).
+      required: false
+      example: "ff8800"
+      selector:
+        text:
+    speed:
+      name: Speed
+      description: Scroll speed (1-255).
+      required: false
+      example: 60
+      selector:
+        number:
+          min: 1
+          max: 255
+    animation:
+      name: Animation type
+      description: "0=static, 1=scroll right, 2=scroll left, 5=fade, 6=blink, 7=laser"
+      required: false
+      example: 1
+      selector:
+        number:
+          min: 0
+          max: 10
+
+clear:
+  name: Clear
+  description: Clear the LED panel display.
+
+show_weather:
+  name: Show Weather
+  description: Display pixel-art weather forecast on the panel.
+  fields:
+    lat:
+      name: Latitude
+      description: GPS latitude of the location.
+      required: true
+      example: 48.5
+      selector:
+        number:
+          min: -90
+          max: 90
+          step: 0.001
+    lon:
+      name: Longitude
+      description: GPS longitude of the location.
+      required: true
+      example: 7.7
+      selector:
+        number:
+          min: -180
+          max: 180
+          step: 0.001
+    days:
+      name: Days
+      description: Number of forecast days (1-7).
+      required: false
+      example: 3
+      selector:
+        number:
+          min: 1
+          max: 7
+    duration:
+      name: Duration per day
+      description: Seconds each day is displayed.
+      required: false
+      example: 5
+      selector:
+        number:
+          min: 1
+          max: 30
+
+start_animation:
+  name: Start Animation
+  description: Start a real-time animation on the panel.
+  fields:
+    animation:
+      name: Animation
+      description: "fire, matrix, snow, aurora, waves, rainbow, plasma"
+      required: true
+      example: fire
+      selector:
+        select:
+          options:
+            - fire
+            - matrix
+            - snow
+            - aurora
+            - waves
+            - rainbow
+            - plasma
+    fps:
+      name: FPS
+      description: Frames per second (1-24).
+      required: false
+      example: 10
+      selector:
+        number:
+          min: 1
+          max: 24
+
+stop_animation:
+  name: Stop Animation
+  description: Stop the running animation and clear the panel.
